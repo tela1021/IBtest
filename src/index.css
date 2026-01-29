@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+@theme {
+    --color-primary: #2b8cee;
+    --color-neutral-950: #0a0a0a;
+}
+
+:root {
+    --bg-main: #f8fafc;
+    --bg-gradient-mesh: radial-gradient(at 0% 0%, hsla(210, 100%, 98%, 1) 0, transparent 50%),
+        radial-gradient(at 100% 0%, hsla(260, 100%, 95%, 1) 0, transparent 50%),
+        radial-gradient(at 100% 100%, hsla(210, 100%, 98%, 1) 0, transparent 50%),
+        radial-gradient(at 0% 100%, hsla(280, 100%, 95%, 1) 0, transparent 50%);
+    --text-main: #0f172a;
+    --text-dim: #64748b;
+    --glass-bg: rgba(255, 255, 255, 0.7);
+    --glass-border: rgba(0, 0, 0, 0.05);
+    --glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.07);
+    --primary: #2b8cee;
+    --primary-glow: rgba(43, 140, 238, 0.2);
+}
+
+.dark {
+    --bg-main: #0a0a0a;
+    --bg-gradient-mesh: radial-gradient(at 0% 0%, hsla(210, 100%, 15%, 1) 0, transparent 50%),
+        radial-gradient(at 100% 0%, hsla(260, 100%, 10%, 1) 0, transparent 50%),
+        radial-gradient(at 100% 100%, hsla(210, 100%, 15%, 1) 0, transparent 50%),
+        radial-gradient(at 0% 100%, hsla(280, 100%, 10%, 1) 0, transparent 50%);
+    --text-main: #ffffff;
+    --text-dim: rgba(255, 255, 255, 0.4);
+    --glass-bg: rgba(255, 255, 255, 0.03);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+    --primary: #2b8cee;
+    --primary-glow: rgba(43, 140, 238, 0.3);
+}
+
+@layer base {
+    body {
+        @apply bg-[var(--bg-main)] text-[var(--text-main)] font-sans antialiased transition-colors duration-300;
+    }
+}
+
+@layer components {
+    .glass-card {
+        background: var(--glass-bg);
+        backdrop-filter: blur(12px);
+        border: 1px solid var(--glass-border);
+        box-shadow: var(--glass-shadow);
+    }
+
+    .bg-gradient-mesh {
+        background-color: var(--bg-main);
+        background-image: var(--bg-gradient-mesh);
+    }
+
+    .neo-shadow {
+        box-shadow: 0 0 20px var(--primary-glow);
+    }
+
+    .animate-float {
+        animation: float 6s ease-in-out infinite;
+    }
+
+    @keyframes float {
+
+        0%,
+        100% {
+            transform: translateY(0);
+        }
+
+        50% {
+            transform: translateY(-10px);
+        }
+    }
+
+    .custom-scrollbar::-webkit-scrollbar {
+        width: 6px;
+    }
+
+    .custom-scrollbar::-webkit-scrollbar-track {
+        background: transparent;
+    }
+
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 10px;
+    }
+
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+        background: rgba(255, 255, 255, 0.2);
+    }
+}
